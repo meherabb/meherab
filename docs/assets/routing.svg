@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="495" viewBox="0 0 1280 495" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Remote sensing classification gains over the final block</title>
+<desc id="description">Section 3.5 of the paper and results/all_results.json. Routing alone and full MEHERAB in percentage points. EuroSAT +2.62 and +3.22. PatternNet +2.12 and +2.42. RESISC45 +0.12 and +3.44. UCMerced −1.83 and −0.56.</desc>
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+ .flow {animation:reveal 7.5s ease-in-out infinite}
+ }
+ @keyframes reveal {0%,4%{stroke-dashoffset:100;opacity:0} 6%{opacity:1} 40%,82%{stroke-dashoffset:0;opacity:1} 97%,100%{stroke-dashoffset:0;opacity:0} }
+ </style>
+<rect x="0.8" y="0.8" width="1278.4" height="493.4" rx="22" fill="#F6F9FD" stroke="#D8E3F0" stroke-width="1.6"/>
+<text x="43" y="58" font-size="35" font-weight="750" fill="#102C4E" text-anchor="start" letter-spacing="-0.7" >What changes after routing?</text>
+<text x="43" y="98" font-size="23" font-weight="400" fill="#48617E" text-anchor="start" letter-spacing="0" >Accuracy gain over the final-block linear probe, in percentage points</text>
+<path d="M 44 126 H 1234" stroke="#CFDEEA" stroke-width="1.6" fill="none" />
+<text x="262" y="169" font-size="21" font-weight="500" fill="#48617E" text-anchor="middle" letter-spacing="0" >−2</text>
+<path d="M 262 186 V 460" stroke="#D9E4EE" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/>
+<text x="363" y="169" font-size="21" font-weight="500" fill="#48617E" text-anchor="middle" letter-spacing="0" >−1</text>
+<path d="M 363 186 V 460" stroke="#D9E4EE" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/>
+<text x="464" y="169" font-size="21" font-weight="700" fill="#102C4E" text-anchor="middle" letter-spacing="0" >0</text>
+<path d="M 464 186 V 460" stroke="#7189A1" stroke-width="2.6" fill="none" />
+<text x="565" y="169" font-size="21" font-weight="500" fill="#48617E" text-anchor="middle" letter-spacing="0" >+1</text>
+<path d="M 565 186 V 460" stroke="#D9E4EE" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/>
+<text x="666" y="169" font-size="21" font-weight="500" fill="#48617E" text-anchor="middle" letter-spacing="0" >+2</text>
+<path d="M 666 186 V 460" stroke="#D9E4EE" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/>
+<text x="767" y="169" font-size="21" font-weight="500" fill="#48617E" text-anchor="middle" letter-spacing="0" >+3</text>
+<path d="M 767 186 V 460" stroke="#D9E4EE" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/>
+<text x="868" y="169" font-size="21" font-weight="500" fill="#48617E" text-anchor="middle" letter-spacing="0" >+4</text>
+<path d="M 868 186 V 460" stroke="#D9E4EE" stroke-width="1.5" fill="none" stroke-dasharray="5 7"/>
+<text x="43" y="169" font-size="18" font-weight="700" fill="#48617E" text-anchor="start" letter-spacing="1.9" >DATASET</text>
+<circle cx="934" cy="162" r="7.5" fill="#FFF" stroke="#5148B0" stroke-width="4"/>
+<text x="951" y="169" font-size="22" font-weight="700" fill="#5148B0" text-anchor="start" letter-spacing="0" >Routing</text>
+<circle cx="1094" cy="162" r="8" fill="#007567" />
+<text x="1111" y="169" font-size="22" font-weight="700" fill="#007567" text-anchor="start" letter-spacing="0" >MEHERAB</text>
+<text x="43" y="229" font-size="26" font-weight="700" fill="#102C4E" text-anchor="start" letter-spacing="0" >EuroSAT</text>
+<path d="M 262 221 H 868" stroke="#DFE8F1" stroke-width="1.4" fill="none" />
+<path d="M 728.62 221 L 789.22 221" stroke="#9DD8CE" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M 728.62 221 L 789.22 221" stroke="#007567" stroke-width="6" fill="none" stroke-linecap="round" class="flow" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0" style="animation-delay:0s"/>
+<circle cx="728.62" cy="221" r="10" fill="#FFFFFF" stroke="#5148B0" stroke-width="4.5"/>
+<circle cx="789.22" cy="221" r="12" fill="#007567" stroke="#F6F9FD" stroke-width="2.8"/>
+<text x="1047" y="230" font-size="28" font-weight="700" fill="#5148B0" text-anchor="end" letter-spacing="0" >+2.62</text>
+<text x="1220" y="230" font-size="28" font-weight="700" fill="#007567" text-anchor="end" letter-spacing="0" >+3.22</text>
+<text x="43" y="298" font-size="26" font-weight="700" fill="#102C4E" text-anchor="start" letter-spacing="0" >PatternNet</text>
+<path d="M 262 290 H 868" stroke="#DFE8F1" stroke-width="1.4" fill="none" />
+<path d="M 678.12 290 L 708.42 290" stroke="#9DD8CE" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M 678.12 290 L 708.42 290" stroke="#007567" stroke-width="6" fill="none" stroke-linecap="round" class="flow" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0" style="animation-delay:0.35s"/>
+<circle cx="678.12" cy="290" r="10" fill="#FFFFFF" stroke="#5148B0" stroke-width="4.5"/>
+<circle cx="708.42" cy="290" r="12" fill="#007567" stroke="#F6F9FD" stroke-width="2.8"/>
+<text x="1047" y="299" font-size="28" font-weight="700" fill="#5148B0" text-anchor="end" letter-spacing="0" >+2.12</text>
+<text x="1220" y="299" font-size="28" font-weight="700" fill="#007567" text-anchor="end" letter-spacing="0" >+2.42</text>
+<text x="43" y="367" font-size="26" font-weight="700" fill="#102C4E" text-anchor="start" letter-spacing="0" >RESISC45</text>
+<path d="M 262 359 H 868" stroke="#DFE8F1" stroke-width="1.4" fill="none" />
+<path d="M 476.12 359 L 811.44 359" stroke="#9DD8CE" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M 476.12 359 L 811.44 359" stroke="#007567" stroke-width="6" fill="none" stroke-linecap="round" class="flow" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0" style="animation-delay:0.7s"/>
+<circle cx="476.12" cy="359" r="10" fill="#FFFFFF" stroke="#5148B0" stroke-width="4.5"/>
+<circle cx="811.44" cy="359" r="12" fill="#007567" stroke="#F6F9FD" stroke-width="2.8"/>
+<text x="1047" y="368" font-size="28" font-weight="700" fill="#5148B0" text-anchor="end" letter-spacing="0" >+0.12</text>
+<text x="1220" y="368" font-size="28" font-weight="700" fill="#007567" text-anchor="end" letter-spacing="0" >+3.44</text>
+<text x="43" y="436" font-size="26" font-weight="700" fill="#102C4E" text-anchor="start" letter-spacing="0" >UCMerced</text>
+<path d="M 262 428 H 868" stroke="#DFE8F1" stroke-width="1.4" fill="none" />
+<path d="M 279.17 428 L 407.88 428" stroke="#EAC0CD" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M 279.17 428 L 407.88 428" stroke="#B33352" stroke-width="6" fill="none" stroke-linecap="round" class="flow" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0" style="animation-delay:1.0499999999999998s"/>
+<circle cx="279.17" cy="428" r="10" fill="#FFFFFF" stroke="#5148B0" stroke-width="4.5"/>
+<circle cx="407.88" cy="428" r="12" fill="#B33352" stroke="#F6F9FD" stroke-width="2.8"/>
+<text x="1047" y="437" font-size="28" font-weight="700" fill="#5148B0" text-anchor="end" letter-spacing="0" >−1.83</text>
+<text x="1220" y="437" font-size="28" font-weight="700" fill="#B33352" text-anchor="end" letter-spacing="0" >−0.56</text>
+</svg>

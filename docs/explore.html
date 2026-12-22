@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MEHERAB · Benchmark explorer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102743;--muted:#516783;--paper:#f0f5fa;--line:#d8e4ee;--green:#007764;--blue:#5747b2;--red:#b73352;--navy:#091e38}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1250px;margin:auto;padding:0 clamp(16px,3.5vw,55px)}
+header{background:linear-gradient(115deg,#081a32,#112a50 56%,#095758);color:white}
+header .wrap{padding-top:26px;padding-bottom:32px}
+.flex,.mark,.key,.controls,.head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.flex,.head{justify-content:space-between}
+.mark{letter-spacing:-1.4px;font-size:28px;font-weight:850}
+.badge,.tag{display:inline-flex;align-items:center;letter-spacing:.09em;font-size:11px;text-transform:uppercase;font-weight:780}
+.badge{border-radius:5px;color:#0d243d;overflow:hidden}
+.badge b{padding:6px 10px;background:#ffd46b}.badge b+b{background:#73eac2}
+.tag{color:var(--muted)}header .tag{color:#b8e6e3}
+h1,h2,p{margin:0}h1{line-height:1.13;letter-spacing:-1.5px;font-size:clamp(31px,4vw,45px);margin:18px 0 6px}
+header p{color:#d3e7f4;font-size:16px}
+select,button,input{cursor:pointer;font:inherit;color:inherit}
+select,button{border:1px solid #abbdce;border-radius:8px;padding:9px 13px;min-height:44px;font-weight:650;background:white}
+input{accent-color:var(--green)}
+select:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1483c0;outline-offset:3px}
+.filters{display:flex;gap:18px;align-items:end;flex-wrap:wrap;padding:22px 0 19px}
+.filters label{display:grid;gap:5px;flex:1 0 170px;max-width:240px;font-size:14px;color:var(--muted)}
+select{font-size:16px;color:var(--ink)}
+#context{margin:0 0 11px auto}
+small,footer,.hint{color:var(--muted);font-size:14px}
+.strip{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:15px;padding:20px 0;gap:0}
+.strip>div{padding:0 23px;border-left:1px solid var(--line)}
+.strip>div:first-child{border:0}.strip small{display:block}
+strong.metric{font-size:clamp(24px,3vw,36px);line-height:1.4;letter-spacing:-1px;display:block}
+.green{color:var(--green)}.negative{color:var(--red)}.blue{color:var(--blue)}
+.cards{display:grid;grid-template-columns:1.02fr 1fr;gap:18px;margin-top:18px}
+section,details{min-width:0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px 24px}
+h2{font-size:21px;letter-spacing:-.45px;font-weight:735}
+.key{gap:13px;margin:12px 0 6px;color:var(--muted);font-size:13px}
+.key span{display:flex;align-items:center;gap:6px}
+.key .mean:before,.key .point:before{content:'';width:11px;height:11px;background:var(--green);border-radius:100%}
+.key .point:before{background:white;border:1.75px solid var(--muted);width:7px;height:7px}
+.key .best:before,.key .avg:before{content:'';width:20px;border-top:3px solid currentColor}
+.key .avg:before{border-top-style:dashed}
+svg{font-family:inherit;display:block;width:100%;overflow:visible}
+.chart{margin:8px 0 10px;min-height:180px}
+.controls{flex-wrap:nowrap;gap:13px}
+.controls input{width:0;flex:1;min-width:35px}
+button{border:0;background:var(--navy);color:white;min-width:91px;font-size:15px}
+button:hover{background:var(--green)}
+output{font-size:14px;color:var(--muted)}
+#ops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:15px}
+#ops div{border-top:3px solid #75dac1;padding-top:12px}
+#ops div:nth-child(2){border-color:#838fec}#ops div:nth-child(3){border-color:#ecbe51}
+#ops strong,#ops small{display:block}
+details{margin-top:18px}summary{font-weight:700;cursor:pointer}.scroll{overflow:auto}
+table{width:100%;margin:18px 0 4px;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--muted)}tr:last-child>*{border:0}
+footer{padding:20px 0 44px;overflow-wrap:anywhere}
+@media(max-width:900px){.cards{grid-template-columns:1fr}#context{width:100%;margin:0}.filters label{max-width:none}.strip>div{padding:0 15px}.strip small{font-size:12px}.filters{gap:11px}}
+@media(max-width:640px){
+ header .tag{display:none}.badge{font-size:10px}.badge b{padding:5px 7px}.mark{font-size:22px}header p{font-size:14px}
+ header .wrap{padding:21px 16px}.filters label{flex:1 0 115px;font-size:13px;min-width:0}
+ select{width:100%;min-width:0;padding-left:8px;font-size:14px}
+ .strip{grid-template-columns:1fr 1fr;row-gap:15px;padding:16px 0}.strip>div:nth-child(3){border:0}
+ .strip .tag{font-size:10px}section,details{padding:17px 14px}.head{gap:4px}
+ h2{font-size:19px}.hint,small,#context,footer{font-size:13px}.key{font-size:12px;gap:8px}
+ #ops{grid-template-columns:1fr;gap:10px}#ops div{border:0;border-left:3px solid #75dac1;padding:2px 9px}
+ .controls{gap:7px}button{min-width:68px;padding:6px 8px}output{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="flex"><div class="mark">MEHERAB <span class="badge"><b>WACV 2027</b><b>Accepted</b></span></div><span class="tag">Applications track</span></div>
+ <h1>Benchmark explorer</h1>
+ <p>Compare six methods on frozen ViT-B/16 features and replay the search for each dataset.</p>
+</div></header>
+<main class="wrap">
+ <div class="filters">
+  <label>Dataset<select id="dataset"></select></label>
+  <label>Compare MEHERAB with<select id="baseline"></select></label>
+  <small id="context"></small>
+ </div>
+ <div class="strip" aria-live="polite">
+  <div><span class="tag">MEHERAB</span><strong class="metric green" id="result"></strong><small>Mean top-1 accuracy</small></div>
+  <div><span id="compare" class="tag">Linear probe</span><strong class="metric blue" id="control"></strong><small>Mean top-1 accuracy</small></div>
+  <div><span class="tag">Difference</span><strong class="metric" id="gain"></strong><small>Percentage points</small></div>
+  <div><span class="tag">FDR ratio&nbsp;<span style="text-transform:none">γ</span></span><strong class="metric" id="gamma"></strong><small>Best cluster / final block</small></div>
+ </div>
+ <div class="cards">
+  <section>
+    <div class="head"><h2>Top-1 accuracy</h2><span class="tag">5 seeds</span></div>
+    <div class="key"><span class="mean">Mean</span><span class="point">Individual seeds</span></div>
+    <div class="chart" id="accuracy"></div>
+    <p class="hint">The line spans the observed seed scores. The axis adjusts to each dataset. Overlapping points indicate similar scores.</p>
+  </section>
+  <section>
+    <div class="head"><h2>Search replay</h2><span class="tag">MDS</span></div>
+    <div class="key"><span class="green best" id="best"></span><span class="blue avg" id="average"></span></div>
+    <div class="chart" id="search"></div>
+    <div class="controls">
+     <button id="play" type="button">Replay</button>
+     <input type="range" min="1" max="15" value="15" id="step" aria-label="Generation">
+     <output id="current" for="step"></output>
+    </div>
+    <p class="hint" style="margin-top:12px">The Modality Discriminability Score (MDS) ranks candidates on labeled proxy data. The accuracy chart shows the final evaluation.</p>
+  </section>
+ </div>
+ <section style="margin-top:18px">
+  <div class="head"><h2>Selected operations</h2><span class="tag">Block 11 always retained</span></div>
+  <div id="ops"></div>
+ </section>
+ <details><summary>Inspect all 30 test scores for this dataset</summary><div tabindex="0" class="scroll" role="region" aria-label="Per-seed results"><table id="scores"></table></div></details>
+ <footer>Data from <code>results/all_results.json</code> and <code>results/figure_data.json</code>. Differences use unrounded means. Each dataset has one saved search and five probe evaluations. This offline replay uses the recorded scores.</footer>
+</main>
+<script id="experiments" type="application/json">
+{"seeds":[42,1337,2024,314159,99991],"data":{"EuroSAT":{"gamma":2.3169,"clusters":{"0":[1,2,3,4],"1":[5,6,7,8,9,10],"2":[11],"3":[0]},
+"fdr":{"0":0.8899,"1":0.5413,"2":0.3841,"3":0.6233},
+"n_classes":10,"proxy_n":256,"best_ops":["AI(n0,r8)","SC(n1,k50pct)","AI(n1,r8)"],"lp":[92.7,92.3,92.7,93.3,91.6],"rr":[95,94.6,95.2,95.3,95.3],"lora":[93.8,94.1,93.7,93.5,93.5],"adapter":[94.2,94,93.5,94.4,92.7],"clip_adapter":[93.7,94,93.8,94,92.7],"meherab":[95.5,95.8,95.7,95.6,96.1],"gen_best":[0.4795,0.4795,0.4795,0.4795,0.4795,0.4795,0.4797,0.4797,0.4797,0.4797,0.4797,0.4797,0.4797,0.4797,0.4797],"gen_mean":[0.4144,0.4484,0.4666,0.4713,0.4662,0.4727,0.4582,0.4742,0.475,0.4658,0.4735,0.47,0.4716,0.4708,0.475]},
+"PatternNet":{"gamma":2.4583,"clusters":{"0":[1,2,3,4],"1":[5,6,7,8,9,10],"2":[11],"3":[0]},
+"fdr":{"0":1.6307,"1":0.9861,"2":0.6634,"3":1.505},
+"n_classes":38,"proxy_n":304,"best_ops":["AI(n3,r4)","SC(n1,k75pct)","CF(e0)"],"lp":[95.5,94,95.1,96.2,95.4],"rr":[98.5,96.5,97.6,98.2,97.4],"lora":[96.5,95,95.4,97.2,96.5],"adapter":[96.7,95.2,95.6,96.8,96],"clip_adapter":[96.7,95.3,95.9,96.9,96.1],"meherab":[98,96.6,97.7,98.3,97.7],"gen_best":[0.4632,0.464,0.464,0.4641,0.4656,0.4656,0.4656,0.4656,0.4656,0.4656,0.4656,0.4656,0.4656,0.4656,0.4656],"gen_mean":[0.3599,0.4099,0.412,0.4303,0.4265,0.4516,0.4342,0.4438,0.4438,0.4032,0.4357,0.4335,0.4468,0.4324,0.4335]},
+"RESISC45":{"gamma":1.782,"clusters":{"0":[1,2,3,4,5],"1":[6,7,8,9,10],"2":[11],"3":[0]},
+"fdr":{"0":0.6556,"1":0.5227,"2":0.4579,"3":0.816},
+"n_classes":45,"proxy_n":360,"best_ops":["AI(n3,r4)","AI(n1,r16)","AI(n3,r8)"],"lp":[74.3,75.3,74.5,75.1,75.5],"rr":[79.1,79.5,80.3,77.1,79.5],"lora":[77.5,77.9,78.2,78.4,76.8],"adapter":[77.9,77.1,77.7,77.4,75.3],"clip_adapter":[77.3,77.7,78,77.2,76.8],"meherab":[77.2,77.8,80.5,77.8,78.6],"gen_best":[0.4364,0.4379,0.4379,0.4379,0.4379,0.4379,0.4379,0.4379,0.4422,0.4422,0.4422,0.4422,0.4422,0.4422,0.4422],"gen_mean":[0.3215,0.4086,0.3788,0.3772,0.3521,0.3919,0.3826,0.4166,0.4246,0.3765,0.4029,0.414,0.4313,0.402,0.416]},
+"UCMerced":{"gamma":1.7275,"clusters":{"0":[1,2,3,4,5],"1":[6,7,8,9,10],"2":[11],"3":[0]},
+"fdr":{"0":0.5193,"1":0.5381,"2":0.5108,"3":0.8824},
+"n_classes":21,"proxy_n":256,"best_ops":["AI(n3,r4)","AI(n1,r16)","AI(n3,r8)"],"lp":[94.8413,94.8413,94.8413,94.8413,94.8413],"rr":[95.2381,96.0317,95.2381,95.6349,95.6349],"lora":[95.2381,92.8571,93.6508,94.8413,93.6508],"adapter":[93.254,92.0635,94.0476,93.254,94.0476],"clip_adapter":[94.0476,93.254,94.8413,94.0476,93.254],"meherab":[94.4444,94.8413,94.0476,93.6508,94.4444],"gen_best":[0.4112,0.4115,0.4368,0.4368,0.4368,0.4368,0.4412,0.4412,0.4412,0.4412,0.4412,0.4419,0.4419,0.4419,0.4419],"gen_mean":[0.3144,0.3784,0.3632,0.3592,0.3917,0.3813,0.3972,0.3989,0.409,0.3864,0.3967,0.4115,0.4138,0.4146,0.3903]},
+"Food-101":{"gamma":0.9672,"clusters":{"0":[10,11],"1":[1,2,3,4],"2":[5,6,7,8,9],"3":[0]},
+"fdr":{"0":0.472,"1":0.2319,"2":0.3006,"3":0.2683},
+"n_classes":101,"proxy_n":808,"best_ops":["AI(n0,r16)","SC(n0,k50pct)","AI(n0,r8)"],"lp":[65.8,64.2,66.8,66.1,64.2],"rr":[58.3,62.9,58.2,62.6,59.4],"lora":[67.8,65.9,70.3,67.6,67.1],"adapter":[64.3,65.7,68.5,66.4,64.4],"clip_adapter":[66.3,65.7,70.5,67,66.6],"meherab":[64.9,65.6,67.4,64.9,64.4],"gen_best":[0.3233,0.3233,0.3233,0.3454,0.3454,0.3454,0.3454,0.3454,0.3454,0.3454,0.3454,0.3454,0.3454,0.3454,0.3468],"gen_mean":[0.2266,0.2739,0.2737,0.2813,0.2861,0.3099,0.3242,0.2929,0.327,0.3307,0.3236,0.3178,0.3277,0.3266,0.3283]},
+"Oxford-Pets":{"gamma":0.9217,"clusters":{"0":[9,10,11],"1":[1,2,3],"2":[4,5,6,7,8],"3":[0]},
+"fdr":{"0":1.0028,"1":0.2842,"2":0.3496,"3":0.1844},
+"n_classes":37,"proxy_n":296,"best_ops":["AI(n0,r8)","SC(n0,k50pct)","AI(n0,r16)"],"lp":[91.3,92.2,92.1,93.2,91.4],"rr":[90.8,91.3,88.8,91.5,89.2],"lora":[91.4,92.7,92,92.8,92],"adapter":[92,92.3,92.3,92.9,91.4],"clip_adapter":[91.6,92.4,92.6,92.5,92],"meherab":[91,92.4,92.1,93.6,91],"gen_best":[0.2956,0.306,0.306,0.3665,0.3665,0.3665,0.3665,0.3734,0.3734,0.3916,0.3916,0.3916,0.3916,0.3916,0.3916],"gen_mean":[0.0963,0.1701,0.1968,0.2627,0.2546,0.2856,0.2817,0.3125,0.3009,0.3227,0.3141,0.329,0.3274,0.345,0.3252]},
+"DTD":{"gamma":1,"clusters":{"0":[1,2,3,4,5],"1":[6,7,8,9,10],"2":[11],"3":[0]},
+"fdr":{"0":0.314,"1":0.4075,"2":0.4241,"3":0.3083},
+"n_classes":47,"proxy_n":376,"best_ops":["SC(n1,k75pct)","AI(n1,r16)","AI(n1,r8)"],"lp":[70.2,69.5,69,71,69.9],"rr":[70.8,70.9,71.5,72.4,71.3],"lora":[72.8,71.4,70.9,72.8,72.4],"adapter":[72.5,71.4,70.7,71.5,71.6],"clip_adapter":[73.1,72.5,70.6,73.7,72.6],"meherab":[71.8,70.9,70.3,72.5,73.4],"gen_best":[0.347,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623,0.3623],"gen_mean":[0.2229,0.3104,0.3042,0.3253,0.3387,0.3405,0.3211,0.3454,0.3498,0.3358,0.3369,0.339,0.3345,0.3343,0.3426]},
+"Aircraft":{"gamma":1.0042,"clusters":{"0":[10,11],"1":[1,2,3,4],"2":[5,6,7,8,9],"3":[0]},
+"fdr":{"0":0.6378,"1":0.2373,"2":0.2741,"3":0.2232},
+"n_classes":100,"proxy_n":800,"best_ops":["AI(n0,r8)","SC(n0,k50pct)","AI(n0,r4)"],"lp":[33.2,36.5,34.9,37.4,36.9],"rr":[28.5,34.5,30.7,36.9,34.6],"lora":[40.8,44.2,42.5,44.4,43.5],"adapter":[40.1,42.2,41.4,46.2,42.8],"clip_adapter":[40.9,44,44,46.4,41.7],"meherab":[33.6,37.3,35,40,39.6],"gen_best":[0.334,0.3813,0.3994,0.4019,0.4019,0.4019,0.4019,0.4023,0.4039,0.4039,0.4039,0.4039,0.4039,0.4039,0.4039],"gen_mean":[0.1399,0.2434,0.3118,0.3321,0.3405,0.3578,0.3196,0.3441,0.3716,0.3473,0.3589,0.319,0.3625,0.3267,0.3481]},
+"Flowers102":{"gamma":0.9851,"clusters":{"0":[10,11],"1":[1,2,3,4],"2":[5,6,7,8,9],"3":[0]},
+"fdr":{"0":1.3071,"1":0.6231,"2":0.8079,"3":0.6616},
+"n_classes":102,"proxy_n":816,"best_ops":["AI(n0,r8)","SC(n0,k75pct)","AI(n0,r16)"],"lp":[97.9,97.9,97.3,98.3,97.9],"rr":[96,96.9,94.4,98.2,96.3],"lora":[98.5,97.9,97.7,98.4,97.8],"adapter":[97.7,97.7,97.1,97.8,98.1],"clip_adapter":[98.3,98,97.5,97.9,98.2],"meherab":[98.1,97.9,97.6,98,97.9],"gen_best":[0.3079,0.3533,0.3533,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535,0.3535],"gen_mean":[0.2165,0.26,0.2866,0.3003,0.3052,0.3179,0.3018,0.3181,0.3301,0.3283,0.3198,0.3326,0.327,0.3284,0.3264]},
+"Caltech-101":{"gamma":1.0298,"clusters":{"0":[10,11],"1":[1,2,3,4],"2":[5,6,7,8,9],"3":[0]},
+"fdr":{"0":1.3184,"1":0.4967,"2":0.7291,"3":0.4821},
+"n_classes":101,"proxy_n":808,"best_ops":["AI(n0,r16)","SC(n0,k50pct)","AI(n0,r8)"],"lp":[94.3,93.9,94,93.8,95],"rr":[93.4,92.8,90.9,94.1,94],"lora":[95.5,94.3,94.4,94.7,95.2],"adapter":[95,94.1,94.2,94.5,95.7],"clip_adapter":[95.4,94,94.3,94.7,95.4],"meherab":[94.9,94.1,94.1,94.2,95.8],"gen_best":[0.3208,0.3494,0.353,0.353,0.3741,0.3741,0.3741,0.3741,0.3741,0.3741,0.3741,0.3741,0.3741,0.3741,0.3741],"gen_mean":[0.1878,0.2695,0.3039,0.3045,0.3267,0.3289,0.3025,0.3212,0.3122,0.3276,0.325,0.334,0.3407,0.3415,0.3239]}}}
+</script>
+<script>
+
+"use strict";
+const el=id=>document.getElementById(id);
+const {seeds,data}=JSON.parse(el("experiments").textContent);
+const labels={lp:"Linear probe",rr:"Random RASS",lora:"LoRA",adapter:"BnAdapter",clip_adapter:"CLIP-Adapter",meherab:"MEHERAB"};
+const names=Object.keys(labels);
+const mean=a=>a.reduce((total,v)=>total+v,0)/a.length;
+const col={ink:"#0d2d49",muted:"#536785",line:"#d7e2ef",green:"#007764",blue:"#5747b2"};
+const text=(x,y,label,size,anchor="start",c=col.muted,weight=500)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${label}</text>`;
+const line=(x,y,x1,y1,c=col.line,w=1)=>`<line x1="${x}" y1="${y}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const circle=(x,y,r,c,f)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}" stroke-width="1.5" fill="${f}"/>`;
+const plot=(id,w,h,desc,body)=>el(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${desc}">${body.join("")}</svg>`;
+const ds=el("dataset"),base=el("baseline"),range=el("step"),play=el("play");
+for(const d of Object.keys(data))ds.add(new Option(d,d));
+for(const id of names.slice(0,-1))base.add(new Option(labels[id],id));
+let timer;
+function drawAccuracy(row){
+  const width=el("accuracy").clientWidth, small=width<420;
+  const left=small?91:116,right=width-(small?54:69);
+  const vals=names.flatMap(id=>row[id]);
+  const min=Math.floor(Math.min(...vals)-.3),max=Math.min(100,Math.ceil(Math.max(...vals)+.3));
+  const X=v=>left+(v-min)/(max-min)*(right-left);
+  const b=[];
+  for(let i=0;i<=2;i++){
+    const a=min+i*(max-min)/2;
+    b.push(line(X(a),3,X(a),216),text(X(a),236,a+"%",small?10:12,"middle"));
+  }
+  names.forEach((k,i)=>{
+    const y=18+i*36,vals=row[k],m=mean(vals),c=k==="meherab"?col.green:k===base.value?col.blue:col.muted;
+    b.push(text(0,y+4.5,labels[k],small?11.3:14,"start",c,675));
+    b.push(line(X(Math.min(...vals)),y,X(Math.max(...vals)),y,c,2));
+    for(const v of vals)b.push(circle(X(v),y,3.7,c,"white"));
+    b.push(circle(X(m),y,6.1,"white",c),text(width-1,y+4.5,m.toFixed(2)+"%",small?11.5:14,"end",c,710));
+  });
+  plot("accuracy",width,241,"Mean top-1 accuracy by method. Full per-seed scores in the table below.",b);
+}
+function drawSearch(){
+  const row=data[ds.value],n=Number(range.value);
+  const w=el("search").clientWidth,lo=Math.min(...row.gen_mean),hi=Math.max(...row.gen_best),pad=.08*(hi-lo);
+  const X=i=>48+(w-61)*i/(row.gen_best.length-1),Y=v=>206-(v-lo+pad)/(hi-lo+2*pad)*202;
+  const b=[];
+  for(let j=0;j<=4;j++){
+    const v=lo+(hi-lo)*j/4;
+    b.push(line(48,Y(v),w-13,Y(v)),text(40,Y(v)+4,v.toFixed(3),11,"end"));
+  }
+  for(const k of [1,3,6,9,12,15])b.push(text(X(k-1),235,k,12,"middle"));
+  b.push(line(X(n-1),4,X(n-1),207,"#9eafc6",1.2));
+  for(const [k,c,dash] of [["gen_best",col.green,""],["gen_mean",col.blue,'stroke-dasharray="6 4"']]){
+    const v=row[k].slice(0,n),p=v.map((a,i)=>X(i)+","+Y(a));
+    b.push(`<polyline points="${p.join(" ")}" fill="none" stroke="${c}" stroke-linejoin="round" stroke-width="2.6" ${dash}/>`);
+    v.forEach((a,i)=>b.push(circle(X(i),Y(a),i===n-1?5:2.7,c,i===n-1?"white":c)));
+  }
+  plot("search",w,241,"Recorded best MDS and population mean by generation",b);
+  el("current").textContent=`Gen ${n} / ${range.max}`;
+  el("best").textContent="Best "+row.gen_best[n-1].toFixed(4);
+  el("average").textContent="Mean "+row.gen_mean[n-1].toFixed(4);
+  play.textContent=timer?"Pause":n===Number(range.max)?"Replay":"Play";
+}
+function describe(id,r){
+  const blockName=k=>{
+    const n=r.clusters[k];
+    return n.length===1?`Block ${n[0]}`:`Blocks ${n[0]}–${n[n.length-1]}`;
+  };
+  const match=id.match(/^(AI|SC)\(n(\d+),[rk](\d+)/);
+  if(match){
+    const [,type,key,num]=match;
+    return type==="AI"?["Adapter-Inject",`${blockName(key)} · rank-${num} PCA blend`]:
+      ["Semantic-Compress",`${blockName(key)} · keep ${num}% by variance`];
+  }
+  const top=Object.keys(r.fdr).sort((a,b)=>r.fdr[b]-r.fdr[a]).slice(0,2);
+  return ["Cross-Fuse",top.map(blockName).join(" + ")];
+}
+function stop(){clearInterval(timer);timer=null}
+function refresh(){
+  const r=data[ds.value],m=mean(r.meherab),baseScore=mean(r[base.value]),delta=m-baseScore;
+  el("context").textContent=`${r.n_classes} classes · ${r.proxy_n} proxy labels · ViT-B/16`;
+  el("result").textContent=m.toFixed(2)+"%";
+  el("control").textContent=baseScore.toFixed(2)+"%";
+  el("compare").textContent=labels[base.value];
+  el("gain").textContent=(delta>0?"+":delta<0?"−":"")+Math.abs(delta).toFixed(2)+" pp";
+  el("gain").className="metric "+(delta<0?"negative":"green");
+  el("gamma").textContent=r.gamma.toFixed(2)+"×";
+  el("scores").innerHTML="<thead><tr><th>Method</th>"+seeds.map(s=>`<th>Seed ${s}</th>`).join("")+"<th>Mean</th></tr></thead><tbody>"+
+    names.map(k=>`<tr><th scope="row">${labels[k]}</th>`+r[k].map(v=>`<td>${v.toFixed(2)}%</td>`).join("")+`<td>${mean(r[k]).toFixed(2)}%</td></tr>`).join("")+"</tbody>";
+  el("ops").innerHTML=r.best_ops.map(id=>{
+    const [type,desc]=describe(id,r);
+    return `<div><strong>${type}</strong><small>${desc}</small></div>`;
+  }).join("");
+  drawAccuracy(r);
+  drawSearch();
+}
+ds.addEventListener("change",()=>{stop();range.max=data[ds.value].gen_best.length;range.value=range.max;refresh()});
+base.addEventListener("change",refresh);
+range.addEventListener("input",()=>{stop();drawSearch()});
+play.addEventListener("click",()=>{
+  if(timer){stop();drawSearch();return}
+  if(range.value===range.max)range.value=1;
+  timer=setInterval(()=>{
+    range.stepUp();
+    if(range.value===range.max)stop();
+    drawSearch();
+  },550);
+  drawSearch();
+});
+window.addEventListener("resize",()=>{drawAccuracy(data[ds.value]);drawSearch()});
+refresh();
+
+</script>
+</body>
+</html>

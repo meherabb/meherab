@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="478" viewBox="0 0 760 478" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">MEHERAB — Zero-Gradient Mid-layer Evolutionary Homophilic Exploration for Remote-sensing Adaptation with Frozen Backbones</title>
+<desc id="description">Accepted at WACV 2027, Applications Track.</desc>
+<defs>
+<linearGradient id="night" x2="100%" y2="56%">
+  <stop stop-color="#07182F"/><stop offset=".51" stop-color="#0E2144"/><stop offset="1" stop-color="#0A4953"/>
+</linearGradient>
+<radialGradient id="aqua">
+  <stop stop-color="#039F99" stop-opacity=".5"/><stop offset="1" stop-color="#039F99" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="wave">
+  <stop stop-color="#6AB3FF" stop-opacity="0"/><stop offset=".5" stop-color="#6AB3FF" stop-opacity=".27"/><stop offset="1" stop-color="#3EFFE1" stop-opacity=".24"/>
+</linearGradient>
+<linearGradient id="scale">
+  <stop stop-color="#25396A"/><stop offset=".46" stop-color="#336EBF"/><stop offset=".68" stop-color="#13AAAD"/><stop offset=".9" stop-color="#53EBBB"/><stop offset="1" stop-color="#FEF3AC"/>
+</linearGradient>
+</defs>
+<defs><clipPath id="bounds"><rect x="0" y="0" width="760" height="478" rx="23" fill="white" /></clipPath></defs>
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+   .tile {animation:trace 8s cubic-bezier(.4,0,.2,1) infinite}
+   .stripe {animation:shine 12s linear infinite}
+ }
+ @keyframes trace {0%,8%,100%{opacity:.30} 15%,23%{opacity:1} 32%,90%{opacity:.30}}
+ @keyframes shine {to{stroke-dashoffset:-560}}
+ </style>
+<g clip-path="url(#bounds)">
+<rect x="0" y="0" width="760" height="478" rx="0" fill="url(#night)" />
+<ellipse cx="623.1999999999999" cy="66.92" rx="304" ry="404" fill="url(#aqua)"/>
+<path d="M 135 540 C 530 485 696 534 798 -20" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 546 C 530 478 696 527 798 -26" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 552 C 530 471 696 520 798 -32" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 558 C 530 464 696 513 798 -38" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 564 C 530 457 696 506 798 -44" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 570 C 530 450 696 499 798 -50" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 576 C 530 443 696 492 798 -56" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 582 C 530 436 696 485 798 -62" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 588 C 530 429 696 478 798 -68" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 594 C 530 422 696 471 798 -74" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 600 C 530 415 696 464 798 -80" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 606 C 530 408 696 457 798 -86" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 606 C 530 408 696 457 798 -86" stroke="#6CF8E6" stroke-width="1.9" fill="none" class="stripe" stroke-opacity=".58" stroke-dasharray="14 546"/>
+<path d="M 135 612 C 530 401 696 450 798 -92" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 618 C 530 394 696 443 798 -98" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 624 C 530 387 696 436 798 -104" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 630 C 530 380 696 429 798 -110" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 636 C 530 373 696 422 798 -116" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 642 C 530 366 696 415 798 -122" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 648 C 530 359 696 408 798 -128" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 654 C 530 352 696 401 798 -134" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 660 C 530 345 696 394 798 -140" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<path d="M 135 666 C 530 338 696 387 798 -146" stroke="url(#wave)" stroke-width="1.15" fill="none" />
+<g transform="translate(44,40) scale(1.08)">
+<rect x="0" y="0" width="318" height="45" rx="9" fill="#74F0C3" />
+<path d="M 149 0 H 11 Q 0 0 0 11 V 34 Q 0 45 11 45 H 149 Z" stroke="none" stroke-width="0" fill="#FFD466" />
+<text x="75" y="30" font-size="21" font-weight="800" fill="#0A213D" text-anchor="middle" letter-spacing="0.25" >WACV 2027</text>
+<path d="M 169 23 l 6 6 11 -13" stroke="#074638" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="245" y="30" font-size="19.5" font-weight="800" fill="#063C33" text-anchor="middle" letter-spacing="0.9" >ACCEPTED</text>
+<text x="344" y="29.5" font-size="18.8" font-weight="700" fill="#CCEBF8" text-anchor="start" letter-spacing="2.25" >APPLICATIONS TRACK</text>
+</g>
+<text x="40" y="215" font-size="106" font-weight="900" fill="#FFFFFF" text-anchor="start" letter-spacing="-3.9" >MEHERAB</text>
+<rect x="44" y="246" width="85" height="5" rx="2" fill="#62EAC5" />
+<rect x="138" y="246" width="26" height="5" rx="2" fill="#FFD466" />
+<text x="44" y="308" font-size="32.3" font-weight="500" fill="#EDF6FF" text-anchor="start" letter-spacing="-0.22" >Zero-Gradient Mid-layer Evolutionary</text>
+<text x="44" y="355" font-size="32.3" font-weight="500" fill="#EDF6FF" text-anchor="start" letter-spacing="-0.22" >Homophilic Exploration for Remote-sensing</text>
+<text x="44" y="402" font-size="32.3" font-weight="500" fill="#EDF6FF" text-anchor="start" letter-spacing="-0.22" >Adaptation with Frozen Backbones</text>
+</g>
+</svg>

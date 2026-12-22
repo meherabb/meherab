@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">EuroSAT feature routing in the frozen ViT-B/16</title>
+<desc id="description">Rank-8 Adapter-Inject for blocks 1–4. Semantic-Compress at 50% and rank-8 Adapter-Inject for blocks 5–10. The features are concatenated with block 11 and fed to the linear probe. The lines show feature flow, not durations.</desc>
+<defs>
+<linearGradient id="night" x2="100%" y2="56%">
+  <stop stop-color="#07182F"/><stop offset=".51" stop-color="#0E2144"/><stop offset="1" stop-color="#0A4953"/>
+</linearGradient>
+<radialGradient id="aqua">
+  <stop stop-color="#039F99" stop-opacity=".5"/><stop offset="1" stop-color="#039F99" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="wave">
+  <stop stop-color="#6AB3FF" stop-opacity="0"/><stop offset=".5" stop-color="#6AB3FF" stop-opacity=".27"/><stop offset="1" stop-color="#3EFFE1" stop-opacity=".24"/>
+</linearGradient>
+<linearGradient id="scale">
+  <stop stop-color="#25396A"/><stop offset=".46" stop-color="#336EBF"/><stop offset=".68" stop-color="#13AAAD"/><stop offset=".9" stop-color="#53EBBB"/><stop offset="1" stop-color="#FEF3AC"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="1280" height="540" rx="21" fill="url(#night)" />
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+ .pulse {animation:run 6.0s linear infinite}
+ .hit {animation:hit 6s ease-in-out infinite}
+ }
+ @keyframes run {0%,5%{stroke-dashoffset:8;opacity:0} 7%{opacity:1} 91%{opacity:1} 95%,100%{stroke-dashoffset:-100;opacity:0}}
+ @keyframes hit {0%,69%,100%{opacity:.3} 83%,90%{opacity:1}}
+ </style>
+<text x="42" y="62" font-size="36" font-weight="750" fill="#FFFFFF" text-anchor="start" letter-spacing="-0.7" >EuroSAT</text>
+<text x="215" y="61" font-size="33" font-weight="400" fill="#7090AC" text-anchor="start" letter-spacing="0" >/</text>
+<text x="247" y="61" font-size="31" font-weight="500" fill="#E8F1FA" text-anchor="start" letter-spacing="0" >Selected feature pathway</text>
+<text x="1231" y="59" font-size="22" font-weight="600" fill="#C5DEEB" text-anchor="end" letter-spacing="0.35" >ViT-B/16   ·   5 seeds</text>
+<path d="M 44 90H1236" stroke="#58728C" stroke-width="1.35" fill="none" stroke-opacity=".55"/>
+<text x="45" y="136" font-size="18" font-weight="700" fill="#BAD5ED" text-anchor="start" letter-spacing="2.1" >FROZEN FEATURES</text>
+<text x="426" y="136" font-size="18" font-weight="700" fill="#BAD5ED" text-anchor="start" letter-spacing="2.1" >TRANSFORMATIONS</text>
+<text x="924" y="136" font-size="18" font-weight="700" fill="#BAD5ED" text-anchor="start" letter-spacing="2.1" >LINEAR PROBE</text>
+<path d="M 263 196 H 698 C 779 196 752 317 820 317 H 974" stroke="#6AF3CC" stroke-width="4" fill="none" stroke-opacity=".38"/>
+<path d="M 263 196 H 698 C 779 196 752 317 820 317 H 974" stroke="#6AF3CC" stroke-width="6.5" fill="none" pathLength="100" stroke-linecap="round" stroke-dasharray="5 115" class="pulse" style="animation-delay:0s"/>
+<path d="M 263 319 C 327 319 329 278 391 278 H 709 C 770 278 773 319 820 319 H 974" stroke="#8FB8FF" stroke-width="4" fill="none" stroke-opacity=".38"/>
+<path d="M 263 319 C 327 319 329 278 391 278 H 709 C 770 278 773 319 820 319 H 974" stroke="#8FB8FF" stroke-width="6.5" fill="none" pathLength="100" stroke-linecap="round" stroke-dasharray="5 115" class="pulse" style="animation-delay:0.35s"/>
+<path d="M 263 319 C 327 319 329 360 391 360 H 709 C 770 360 773 321 820 321 H 974" stroke="#8FB8FF" stroke-width="4" fill="none" stroke-opacity=".38"/>
+<path d="M 263 319 C 327 319 329 360 391 360 H 709 C 770 360 773 321 820 321 H 974" stroke="#8FB8FF" stroke-width="6.5" fill="none" pathLength="100" stroke-linecap="round" stroke-dasharray="5 115" class="pulse" style="animation-delay:1.28s"/>
+<path d="M 263 442 H 698 C 779 442 752 323 820 323 H 974" stroke="#FFDA75" stroke-width="4" fill="none" stroke-opacity=".38"/>
+<path d="M 263 442 H 698 C 779 442 752 323 820 323 H 974" stroke="#FFDA75" stroke-width="6.5" fill="none" pathLength="100" stroke-linecap="round" stroke-dasharray="5 115" class="pulse" style="animation-delay:0.74s"/>
+<rect x="43" y="164" width="225" height="64" rx="11" fill="#122F4D" stroke="#6AF3CC" stroke-opacity=".68" stroke-width="1.6"/>
+<rect x="43" y="174" width="6" height="44" rx="3" fill="#6AF3CC" />
+<text x="156" y="204" font-size="25" font-weight="700" fill="#6AF3CC" text-anchor="middle" letter-spacing="0" >Blocks 1–4</text>
+<circle cx="268" cy="196" r="5" fill="#6AF3CC" />
+<rect x="43" y="287" width="225" height="64" rx="11" fill="#122F4D" stroke="#8FB8FF" stroke-opacity=".68" stroke-width="1.6"/>
+<rect x="43" y="297" width="6" height="44" rx="3" fill="#8FB8FF" />
+<text x="156" y="327" font-size="25" font-weight="700" fill="#8FB8FF" text-anchor="middle" letter-spacing="0" >Blocks 5–10</text>
+<circle cx="268" cy="319" r="5" fill="#8FB8FF" />
+<rect x="43" y="410" width="225" height="64" rx="11" fill="#122F4D" stroke="#FFDA75" stroke-opacity=".68" stroke-width="1.6"/>
+<rect x="43" y="420" width="6" height="44" rx="3" fill="#FFDA75" />
+<text x="156" y="450" font-size="25" font-weight="700" fill="#FFDA75" text-anchor="middle" letter-spacing="0" >Block 11</text>
+<circle cx="268" cy="442" r="5" fill="#FFDA75" />
+<rect x="372" y="166" width="321" height="60" rx="11" fill="#102F4B" stroke="#6AF3CC" stroke-opacity=".75" stroke-width="1.5"/>
+<text x="532.5" y="204" font-size="24.5" font-weight="600" fill="#E8F1FA" text-anchor="middle" letter-spacing="-0.25" >Rank-8 PCA blend</text>
+<circle cx="372" cy="196" r="5" fill="#6AF3CC" />
+<circle cx="693" cy="196" r="5" fill="#6AF3CC" />
+<rect x="372" y="248" width="321" height="60" rx="11" fill="#102F4B" stroke="#8FB8FF" stroke-opacity=".75" stroke-width="1.5"/>
+<text x="532.5" y="286" font-size="24.5" font-weight="600" fill="#E8F1FA" text-anchor="middle" letter-spacing="-0.25" >Keep 50% by variance</text>
+<circle cx="372" cy="278" r="5" fill="#8FB8FF" />
+<circle cx="693" cy="278" r="5" fill="#8FB8FF" />
+<rect x="372" y="330" width="321" height="60" rx="11" fill="#102F4B" stroke="#8FB8FF" stroke-opacity=".75" stroke-width="1.5"/>
+<text x="532.5" y="368" font-size="24.5" font-weight="600" fill="#E8F1FA" text-anchor="middle" letter-spacing="-0.25" >Rank-8 PCA blend</text>
+<circle cx="372" cy="360" r="5" fill="#8FB8FF" />
+<circle cx="693" cy="360" r="5" fill="#8FB8FF" />
+<rect x="404" y="417" width="257" height="50" rx="8" fill="#0E2946" />
+<text x="532" y="450" font-size="23.5" font-weight="600" fill="#FFDA75" text-anchor="middle" letter-spacing="0" >Keep final features</text>
+<circle cx="820" cy="320" r="29" fill="#CBE3EF" />
+<circle cx="820" cy="320" r="26" fill="#102742" />
+<path d="M 815 308 V 332 M 825 308 V 332" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="827" y="402" font-size="19" font-weight="600" fill="#D8EFF5" text-anchor="middle" letter-spacing="0" >Concatenate</text>
+<rect x="912" y="165" width="325" height="305" rx="17" fill="#102E44" stroke="#60F3D2" stroke-opacity=".53" stroke-width="2"/>
+<rect x="912" y="165" width="325" height="305" rx="17" fill="none" stroke="#7EF9CD" stroke-width="3" opacity=".32" class="hit"/>
+<text x="1074" y="216" font-size="22" font-weight="700" fill="#6AF3CC" text-anchor="middle" letter-spacing="2" >MEHERAB</text>
+<text x="1074" y="294" font-size="64" font-weight="750" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1.85" >95.74%</text>
+<text x="1074" y="333" font-size="23" font-weight="500" fill="#E8F1FA" text-anchor="middle" letter-spacing="0" >Top-1 accuracy</text>
+<path d="M 940 356H1208" stroke="#446079" stroke-width="1.3" fill="none" />
+<text x="1074" y="403" font-size="32" font-weight="750" fill="#6AF3CC" text-anchor="middle" letter-spacing="0" >+3.22 pp</text>
+<text x="1074" y="439" font-size="21" font-weight="500" fill="#E8F1FA" text-anchor="middle" letter-spacing="0" >over LP at 92.52%</text>
+</svg>
