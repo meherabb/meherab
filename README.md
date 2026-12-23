@@ -4,13 +4,8 @@
 <a name="zero-gradient-mid-layer-evolutionary-homophilic-exploration-for-remote-sensing-adaptation-with-frozen-backbones"></a>
 <picture>
   <source media="(max-width: 640px)" srcset="docs/assets/meherab-mobile.svg">
-  <img src="docs/assets/meherab.svg" width="100%" alt="MEHERAB — Zero-Gradient Mid-layer Evolutionary Homophilic Exploration for Remote-sensing Adaptation with Frozen Backbones. WACV 2027 · Applications Track · Accepted">
+  <img src="docs/assets/meherab.svg" width="100%" alt="MEHERAB — Zero-Gradient Mid-layer Evolutionary Homophilic Exploration for Remote-sensing Adaptation with Frozen Backbones. WACV 2027 · Applications Track · Accepted. A satellite scans farmland beside a river. Authors and affiliations are listed in the citation section.">
 </picture>
-
-Md Muntaqim Meherab¹ · Mahathir Muhammad¹ · Nuruzzaman Faruqui² · Md Sumon Reza³<br>
-Salman¹ · Md Abdullah Al Maruf¹ · Sheak Rashed Haider Noori¹
-
-<sub>¹ Daffodil International University &nbsp; · &nbsp; ² Monash University &nbsp; · &nbsp; ³ Trine University</sub>
 
 [![Tests](https://github.com/meherabb/meherab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/meherabb/meherab/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#)
@@ -20,7 +15,7 @@ Salman¹ · Md Abdullah Al Maruf¹ · Sheak Rashed Haider Noori¹
 [![Status](https://img.shields.io/badge/status-under%20review-orange.svg)](#)
 -->
 
-[Results](#headline-results) · [How it works](#how-it-works) · [Method](#method-in-brief) · [Replay the search](#replay-the-search) · [Explorer](#benchmark-explorer) · [Quickstart](#quickstart) · [Data](#results-data) · [Citation](#citation)
+[Results](#headline-results) · [How it works](#how-it-works) · [Method](#method-in-brief) · [Replay the search](#replay-the-search) · [Explorer](#benchmark-explorer) · [Quickstart](#quickstart) · [Data](#results-data) · [Authors and citation](#citation)
 
 </div>
 
@@ -53,7 +48,11 @@ Routing alone adds the best unmodified cluster to the final block. This recovers
 <details>
 <summary><strong>Inspect the block similarities and feature embeddings from Figure 1</strong></summary>
 
-The desktop banner uses the [12 × 12 EuroSAT similarity matrix](results/figure_data.json) from this figure. Each square compares two transformer blocks. Brighter colors in the banner indicate greater similarity.
+The [12 × 12 EuroSAT similarity matrix](results/figure_data.json) compares the features from each pair of transformer blocks. Brighter cells indicate greater similarity. The bars show how clearly each cluster separates land-cover classes.
+
+<p align="center">
+  <img src="docs/assets/eurosat-cka.svg" width="100%" alt="EuroSAT linear CKA and Fisher discriminant ratios. Blocks 1–4 score 0.8899, versus 0.3841 for the final block. The ratio is 2.32.">
+</p>
 
 <p align="center">
   <a href="figures/fig1_representational_geometry.pdf">
@@ -455,6 +454,11 @@ Check `outputs/results/all_results.json` for all ten dataset keys. The runner lo
 | Which operation families appeared? | [Operation counts](results/table_appendixE7_pathways.csv) |
 
 ## Citation
+
+Md Muntaqim Meherab¹ · Mahathir Muhammad¹ · Nuruzzaman Faruqui² · Md Sumon Reza³<br>
+Salman¹ · Md Abdullah Al Maruf¹ · Sheak Rashed Haider Noori¹
+
+<sub>¹ Daffodil International University &nbsp; · &nbsp; ² Monash University &nbsp; · &nbsp; ³ Trine University</sub>
 
 ```bibtex
 @inproceedings{meherab2027zero,
