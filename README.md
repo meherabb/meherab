@@ -461,14 +461,13 @@ Salman¹ · Md Abdullah Al Maruf¹ · Sheak Rashed Haider Noori¹
 <sub>¹ Daffodil International University &nbsp; · &nbsp; ² Monash University &nbsp; · &nbsp; ³ Trine University</sub>
 
 ```bibtex
-@inproceedings{meherab2027zero,
-  title = {Zero-Gradient Mid-layer Evolutionary Homophilic Exploration
-           for Remote-sensing Adaptation with Frozen Backbones},
-  author = {Meherab, Md Muntaqim and Muhammad, Mahathir and
-            Faruqui, Nuruzzaman and Reza, Md Sumon and {Salman} and
-            Maruf, Md Abdullah Al and Noori, Sheak Rashed Haider},
-  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-  year = {2027}
+@InProceedings{Meherab_2027_WACV,
+    author    = {Meherab, Md Muntaqim and Muhammad, Mahathir and Faruqui, Nuruzzaman and Reza, Md Sumon and Salman, Salman and Al Maruf, Md Abdullah and Noori, Sheak Rashed Haider},
+    title     = {Zero-Gradient Mid-layer Evolutionary Homophilic Exploration for Remote-sensing Adaptation with Frozen Backbones},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+    month     = {January},
+    year      = {2027},
+    pages     = {6878-6886}
 }
 ```
 
